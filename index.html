@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive fiction by Kate Sinclair.">
+<title>The Manager — Kate Sinclair</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #faf7f4;
+    color: #262020;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  body { min-height: 100vh; }
+</style>
+<style>
+#manager-long-pause{width:100%;font-family:Georgia,'Times New Roman',serif}
+#manager-long-pause *{box-sizing:border-box}
+#manager-long-pause button:not(:disabled){cursor:pointer}
+#manager-long-pause [hidden]{display:none!important}
+#manager-long-pause .stage{position:relative;isolation:isolate;background:#faf7f4;color:#262020;width:100%;min-height:100vh;min-height:max(460px,100svh);overflow:hidden;container-type:inline-size}
+#manager-long-pause .scene{position:absolute;inset:0;display:grid;grid-template-rows:28% 36% 1fr}
+#manager-long-pause .speaker{align-self:end;text-align:center;font:400 11px/1.6 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+#manager-long-pause .speaker span{border-bottom:1px solid currentColor;padding-bottom:2px}
+#manager-long-pause .speech{align-self:center;margin:0 8%;text-align:center;white-space:pre-line;font:400 clamp(22px,3.05cqw,32px)/1.36 Georgia,'Times New Roman',serif}
+#manager-long-pause .speech.command{font-size:clamp(29px,4cqw,45px)}
+#manager-long-pause .choices{margin:0 10% 0 23.7%;padding-top:3px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#manager-long-pause .choice{appearance:none;border:0;background:none;color:inherit;padding:3px 0;min-height:35px;font:italic 400 clamp(17px,2.2cqw,23px)/1.35 Georgia,'Times New Roman',serif;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;max-width:100%}
+#manager-long-pause .choice:hover{opacity:.58}
+#manager-long-pause .choice:focus-visible,#manager-long-pause .about-button:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+#manager-long-pause .choice:disabled{opacity:.38}
+#manager-long-pause .choice.selected{opacity:1}
+#manager-long-pause .enter{animation:manager-three-enter .32s ease-out both}
+#manager-long-pause .turn{animation:manager-three-turn .42s ease-out both}
+#manager-long-pause .back-button{position:absolute;z-index:6;top:10px;right:3.3%;width:44px;height:44px;border:0;background:transparent;color:#77716e;font:normal 400 25px/1 Georgia,'Times New Roman',serif;text-align:center;padding:0}
+#manager-long-pause .back-button:hover{color:#262020}
+#manager-long-pause .back-button:disabled{visibility:hidden}
+#manager-long-pause .back-button:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+#manager-long-pause .footer{position:absolute;bottom:0;right:0;z-index:5;padding:0 3.3% 3px;height:44px;display:flex;align-items:center;justify-content:flex-end}
+#manager-long-pause .about-button{background:transparent;color:#77716e;border:0;font:italic 400 13px/1.35 Georgia,'Times New Roman',serif;text-align:right;padding:10px 0}
+#manager-long-pause .about-button:hover{color:#262020;text-decoration:underline;text-underline-offset:3px}
+#manager-long-pause .about-page{position:absolute;inset:0;display:grid;place-content:center;padding:8%;text-align:center;font:normal 400 clamp(20px,3.05cqw,32px)/1.5 Georgia,'Times New Roman',serif}
+#manager-long-pause .about-page,
+#manager-long-pause .about-page p,
+#manager-long-pause .about-page a {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(20px, 3.05cqw, 32px) !important;
+  line-height: 1.5 !important;
+}
+#manager-long-pause .about-page p{margin:0}
+#manager-long-pause .about-page p+p{margin-top:1.05em}
+#manager-long-pause .about-page a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@keyframes manager-three-enter{from{opacity:0}to{opacity:1}}
+@keyframes manager-three-turn{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}
+@media(max-width:600px){
+#manager-long-pause .stage{min-height:max(530px,100svh)}
+#manager-long-pause .scene{grid-template-rows:23% 39% 1fr}
+#manager-long-pause .speech{font-size:clamp(22px,5.6cqw,29px);margin:0 7%}
+#manager-long-pause .choices{margin:0 8% 0 10%}
+#manager-long-pause .choice{font-size:18px;min-height:44px;padding:8px 0}
+#manager-long-pause .about-button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#manager-long-pause *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="manager-long-pause">
+
+<section class="stage" aria-label="Interactive fiction">
+<button type="button" class="back-button" aria-label="Back" disabled>&lt;</button>
+<div class="scene">
+<div class="speaker"><span>the manager</span></div>
+<p class="speech" aria-live="polite">Are you here to help<br>with the reenactment?</p>
+<div class="choices"><button type="button" class="choice">Yes</button><button type="button" class="choice">What reenactment?</button></div>
+</div>
+<div class="about-page" hidden><p>This is part of an ongoing project by <a href="https://www.katesinclair.space" target="_blank" rel="noopener noreferrer">Kate Sinclair</a>.</p><p><a href="https://www.katesinclair.space/contact" target="_blank" rel="noopener noreferrer">Click here to learn more.</a></p></div>
+<div class="footer" hidden><button type="button" class="about-button">Tell me more about this project</button></div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('manager-long-pause');
+const speaker=root.querySelector('.speaker'),speech=root.querySelector('.speech'),choices=root.querySelector('.choices'),scenePanel=root.querySelector('.scene'),aboutPanel=root.querySelector('.about-page'),footer=root.querySelector('.footer'),aboutButton=root.querySelector('.about-button'),backButton=root.querySelector('.back-button');
+const story={
+q:{t:'Are you here to help\nwith the reenactment?',c:[['Yes',3],['What reenactment?',3]],pause:1850},
+3:{t:'It won’t take long.',c:[['That’s good',4]]},
+4:{t:'Can you hear me?',c:[['Yes',5],['Not very well',6]]},
+5:{t:'I’m right here.',c:[['Where?',7],['I don’t see you',13]]},
+6:{t:'Is this better?',c:[['Yes',13],['No',7]]},
+7:{t:'Come closer.',c:[['Come closer',13]]},
+13:{t:'Now turn just a little.',c:[['Which way?',14],['Turn',15]]},
+14:{t:'The other way.',c:[['Turn the other way',15],['Stop turning',17]]},
+15:{t:'TURN!\nMore!',command:true,c:[['Turn',17],['That’s as far as I can go',16]]},
+16:{t:'Then turn the other way.',c:[['Okay....',17]]},
+17:{t:'Good.',c:[['Can I sit down?',18]]},
+18:{t:'Of course.\nIt’s important for you\nto feel comfortable.',c:[['Sit down',20],['Stay standing',19]]},
+19:{t:'Now take off your shoes.',c:[['Remove shoes',20]]},
+20:{t:'You look tense.\nIs there a problem?',c:[['No',27],['I’m just a little uncomfortable',27]]},
+27:{t:'It can be hard to start something new.',c:[['I guess...',24]]},
+24:{t:'Why don’t you try a deep stretch?',delay:1500,c:[['Stay where you are',28],['Stretch',28]]},
+28:{t:'We’re just waiting\nfor one other person.',delay:1900,c:[['What other person?',29],['Okay',31]]},
+29:{t:'Just one other person.',c:[['Who are they?',30],['All right',31]]},
+30:{t:'Don’t worry.',c:[['I’m not worried.',31]]},
+31:{t:'Just wait.',delay:2350,c:[['…',32]]},
+32:{t:'Can I hear your voice again?',c:[['What do you want me to say?',34],['I’d rather not',35]]},
+34:{t:'It doesn’t matter.',c:[['Say something',33]]},
+35:{t:'I’m sorry, you must.',c:[['Say something',33],['Can we do this later?',36]]},
+36:{t:'No.',delay:1700,c:[['Say something',33]]},
+33:{t:'You have a beautiful voice.',voice:true,delay:6500,c:[['Thank you',37]]},
+37:{t:'Now, what was it you wanted to ask me?',c:[['I don’t know who you are',38],['What?',40]]},
+38:{t:'I wouldn’t say that.',c:[['You must be mistaking me for someone else',39]]},
+39:{t:'I assure you I’m not.',auto:[1850,40]},
+40:{t:'Talk to me',delay:2000,c:[['What',41]]},
+41:{t:'Speak',delay:800,c:[['Speak',42],['Hello????',43]]},
+42:{t:'That’s not it.',c:[['What?',43]]},
+43:{t:'Tell me why you’re here',delay:1000,c:[['What?',44],['Why am I here???',44]]},
+44:{t:'You said you wanted it removed.',delay:1400,c:[['What?',45],['No I didn’t',45]]},
+45:{t:'You said you wanted it removed.\nBut you have to describe it first.',delay:1200,c:[['I don’t know what you mean',46]]},
+46:{t:'Describe it!',delay:2200,c:[['No',47]]},
+47:{t:'How can we remove what\nyou cannot describe?',c:[['I—',48]]},
+48:{t:'Not good enough.',c:[['I’m sorry',49]]},
+49:{t:'Try again.',delay:1100,c:[['Do I have to?',50]]},
+50:{t:'I’m afraid so.',c:[['Okay.','q']]}
+};
+let timers=[],epoch=0,current='q',completed=false,history=[],aboutOpen=false;
+function later(fn,ms){const token=epoch;timers.push(setTimeout(()=>{if(token===epoch)fn()},ms))}
+function clear(){epoch++;timers.forEach(clearTimeout);timers=[]}
+function go(next,label){
+ if(current==='50'&&next==='q')completed=true;
+ history.push(current);render(next,label);
+}
+function showChoices(scene){
+ choices.replaceChildren();
+ for(const [label,next] of scene.c||[]){
+ const button=document.createElement('button');button.type='button';button.className='choice'+(scene.voice?'':' enter');button.textContent=label;
+ button.addEventListener('click',()=>{
+ if(scene.pause){for(const item of choices.querySelectorAll('button')){item.disabled=true;item.classList.toggle('selected',item===button)}later(()=>go(next,label),scene.pause)}
+ else go(next,label);
+ });
+ choices.appendChild(button);
+ }
+}
+function render(id,action=''){
+ clear();current=String(id);const scene=story[current];
+ aboutOpen=false;scenePanel.hidden=false;aboutPanel.hidden=true;footer.hidden=!completed;backButton.disabled=!history.length;
+ speech.className='speech'+(scene.command?' command':'');
+ speech.textContent=scene.t;choices.replaceChildren();
+ if(!scene.voice){void speech.offsetWidth;speech.classList.add(/turn/i.test(action)?'turn':'enter')}
+ if(scene.auto){later(()=>go(scene.auto[1],''),scene.auto[0]);return}
+ if(scene.delay)later(()=>showChoices(scene),scene.delay);else showChoices(scene);
+}
+aboutButton.addEventListener('click',()=>{
+ if(!completed)return;
+ clear();aboutOpen=true;backButton.disabled=false;scenePanel.hidden=true;footer.hidden=true;aboutPanel.hidden=false;
+});
+backButton.addEventListener('click',()=>{
+ if(aboutOpen){render(current);return}
+ if(history.length)render(history.pop());
+});
+render('q');
+})();
+</script>
+</div>
+
+</body>
+</html>
